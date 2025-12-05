@@ -1,0 +1,32 @@
+import java.time.LocalDate;
+
+public class Prestamo {
+
+    private Usuario usuario;
+    private Libro libro;
+    private LocalDate fechaInicio;
+    private LocalDate fechaFin;
+
+    public Prestamo(Usuario usuario, Libro libro, LocalDate fechaFin) {
+        if (usuario == null || libro == null) {
+            throw new IllegalArgumentException("El préstamo requiere un usuario y un libro.");
+        }
+
+        this.usuario = usuario;
+        this.libro = libro;
+        this.fechaInicio = LocalDate.now();
+        this.fechaFin = fechaFin;
+    }
+
+    public boolean isVencido() {
+        return LocalDate.now().isAfter(fechaFin);
+    }
+
+    @Override
+    public String toString() {
+        return "Préstamo: " + libro.getTitulo() +
+               " → Usuario: " + usuario.getNombre() +
+               " / Vence: " + fechaFin +
+               " / ¿Vencido?: " + (isVencido() ? "Sí" : "No");
+    }
+}
